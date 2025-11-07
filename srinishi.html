@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Inventory Management</title>
+</head>
+<body>
+
+  <h2>Simple Inventory Management System</h2>
+
+  <form id="productForm">
+    Product Name: <input type="text" id="name" required><br><br>
+    Quantity: <input type="number" id="quantity" required><br><br>
+    Price: <input type="number" id="price" required><br><br>
+    <button type="submit">Add Product</button>
+    <button type="submit">update Product</button>
+    <button type="submit">delete Product</button>
+  </form>
+
+  <h3>Product List</h3>
+  <table border="1" id="productTable">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Quantity</th>
+        <th>Price</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    let products = [];
+    let editIndex = -1;
+
+    const form = document.getElementById('productForm');
+    const tableBody = document.querySelector('#productTable tbody');
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value;
+      const quantity = document.getElementById('quantity').value;
+      const price = document.getElementById('price').value;
+
+      if (editIndex === -1) {
+        products.push({ name, quantity, price });
+      } else {
+        products[editIndex] = { name, quantity, price };
+        editIndex = -1;
+      }
+
+      form.reset();
+      displayProducts();
+    });
+
+
+    function displayProducts() {
+      tableBody.innerHTML = "";
+
+      products.forEach((p, index) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${p.name}</td>
+          <td>${p.quantity}</td>
+          <td>${p.price}</td>
+          <td>
+            <button onclick="editProduct(${index})">Edit</button>
+            <button onclick="deleteProduct(${index})">Delete</button>
+          </td>
+        `;
+        tableBody.appendChild(row);
+      });
+    }
+    function editProduct(index) {
+      const p = products[index];
+      document.getElementById('name').value = p.name;
+      document.getElementById('quantity').value = p.quantity;
+      document.getElementById('price').value = p.price;
+      editIndex = index;
+    }
+    function deleteProduct(index) {
+      products.splice(index, 1);
+      displayProducts();
+    }
+  </script>
+
+</body>
+</html>
